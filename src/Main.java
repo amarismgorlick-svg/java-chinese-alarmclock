@@ -47,6 +47,11 @@ public class Main {
         System.out.println("Alarm set for " + alarm + " " + timeDay);
         //Check until the current time is the same as the alarm with only hour and minutes in mind
         while (true) { 
+            try {
+                Thread.sleep(500);
+            } catch (Exception e) {
+
+            }
             LocalTime irl = LocalTime.now().withSecond(0).withNano(0);
             if (irl.equals(alarm)) {
                 break;
@@ -57,10 +62,20 @@ public class Main {
             Clip clip = AudioSystem.getClip();
             clip.open(aIS);
             clip.loop(Clip.LOOP_CONTINUOUSLY);
-            sc.nextLine();
-            clip.stop();
-            clip.close();
-            sc.close();
+            LocalTime start = LocalTime.now();
+            String awake = "";
+            while (true) {
+                System.out.println("Type stop to end alarm");
+                awake = sc.nextLine();
+                awake = awake.trim().toLowerCase();
+                if (awake.equals("stop")) { 
+                    clip.stop();
+                    clip.close();
+                    sc.close();
+                    LocalTime end = LocalTime.now();
+                    break;
+                }
+            }
         } catch (Exception e) {
             e.printStackTrace();
             sc.close();
