@@ -3,9 +3,9 @@ Java automated command line alarm clock with repercussions based on how long ala
 ## The Problem
 When I am up late studying I become super tired and forget to set my morning alarms. I often end up oversleeping and I show up late to my Chinese lecture almost everyday. This causes me to miss important information and sets a bad reputation with my professor.
 ## How It Works
-- [ ] Alarm rings at needed time
-- [ ] User can stop alarm
-- [ ] Records time it takes to stop alarm repercussion
+- [x] Alarm rings at needed time
+- [x] User can stop alarm
+- [x] Records time it takes to stop alarm repercussion
 
 ## Tech Stack
 - java  
@@ -25,10 +25,11 @@ to be added
 ```
 ## Roadmap
 - [ ] Ability to check if repercussions completed are correct
-- [ ] Secondary alarm that goes off later to make sure person is up
+- [x] Secondary alarm that goes off later to make sure person is up
 - [ ] Snooze feature
-- [ ] Increasing repercussions 
+- [ ] Increasing repercussions
+
+## Video Walkthrough
+!!link
 ## Author
 Amaris Gorlick, https://github.com/amarismgorlick-svg
-
-
