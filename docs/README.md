@@ -1,17 +1,18 @@
 # java-chinese-alarmclock
 Java automated command line alarm clock with repercussions based on how long alarm is ignored.
 ## The Problem
-When I am up late studying I become super tired and forget to set my morning alarms. I often end up oversleeping and I show up late to my Chinese lecture almost everyday. This causes me to miss important information and sets a bad reputation with my professor.
+When I am up late studying I become super tired and forget to set my morning alarm. I often end up oversleeping and I show up late to my Chinese lecture almost everyday. This causes me to miss important information and sets a bad reputation with my professor.
 ## How It Works
 - [x] Alarm rings at needed time
 - [x] User can stop alarm
-- [x] Records time it takes to stop alarm repercussion
+- [x] Records time it takes to stop alarm for repercussions
 
 ## Tech Stack
 - java  
 - java.time  
-- javax.sound.sampled  
-- java.util.Scanner  
+- javax.sound.sampled.*
+- java.util.Scanner
+- java.io.IOException;
 - java CSV  
 - java.util.concurrent.ScheduledExecutorService
 
