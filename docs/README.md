@@ -29,7 +29,7 @@ to be added
 - [ ] Snooze feature
 - [ ] Increasing repercussions
 
-## Video Walkthrough
+## Demo
 !!link
 ## Author
 Amaris Gorlick, https://github.com/amarismgorlick-svg
