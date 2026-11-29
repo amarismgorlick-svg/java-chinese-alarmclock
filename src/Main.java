@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.File;
+import java.io.InputStream;
 import java.time.*;
+
 /**
 * This program creates a command line alarm clock for a chinese class. 
 *
@@ -15,6 +17,8 @@ import java.time.*;
 
 public class Main {
     public static void main(String[] args) {
+        //load wav file into memory for later
+        InputStream noise = Main.class.getResourceAsStream("ringer.wav");
         //Use regex to be able to restrict user input and create cleaner conversions to LocalTime
         String regex = "^(1[0-2]|[1-9]):[0-5][0-9] [ap]m$";
         Scanner sc = new Scanner(System.in);
@@ -40,7 +44,7 @@ public class Main {
             hour = 0;
         }
         LocalTime alarm = LocalTime.of(hour, min);
-        System.out.println("Alarm set for" + alarm + timeDay);
+        System.out.println("Alarm set for " + alarm + " " + timeDay);
         //Check until the current time is the same as the alarm with only hour and minutes in mind
         while (true) { 
             LocalTime irl = LocalTime.now().withSecond(0).withNano(0);
@@ -49,7 +53,7 @@ public class Main {
             }
         }
         // Play alarm sound once the times are the same
-        try (AudioInputStream aIS = AudioSystem.getAudioInputStream(new File("ringer.wav"))) {
+        try (AudioInputStream aIS = AudioSystem.getAudioInputStream(noise)) {
             Clip clip = AudioSystem.getClip();
             clip.open(aIS);
             clip.loop(Clip.LOOP_CONTINUOUSLY);
