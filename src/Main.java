@@ -17,12 +17,12 @@ import java.time.*;
 
 public class Main {
     public static void main(String[] args) {
-        //load wav file into memory for later
+        //load wav file into memory for later on line 61 for alarm sound
         InputStream noise = Main.class.getResourceAsStream("ringer.wav");
-        //Use regex to be able to restrict user input and create cleaner conversions to LocalTime
+        //Use regex to be able to restrict user input and create cleaner conversions to LocalTime rather than a buch of ifs and trys to check input
         String regex = "^(1[0-2]|[1-9]):[0-5][0-9] [ap]m$";
         Scanner sc = new Scanner(System.in);
-        System.out.println("What time of the day is your Chinese class at? ");
+        System.out.println("When do you need to wake up for Chinese class? ");
         String classTime = sc.nextLine().trim();
         //Asks until the user gives valid input
         while (!classTime.matches(regex)) {
@@ -45,7 +45,7 @@ public class Main {
         }
         LocalTime alarm = LocalTime.of(hour, min);
         System.out.println("Alarm set for " + alarm + " " + timeDay);
-        //Check until the current time is the same as the alarm with only hour and minutes in mind
+        //Check until the current time is the same as the alarm with only hour and minutes in mind because
         while (true) { 
             try {
                 Thread.sleep(500);
@@ -57,12 +57,14 @@ public class Main {
                 break;
             }
         }
+        LocalTime alarmEndTime = null;
+        LocalTime alarmStartTime = null;
         // Play alarm sound once the times are the same
         try (AudioInputStream aIS = AudioSystem.getAudioInputStream(noise)) {
             Clip clip = AudioSystem.getClip();
             clip.open(aIS);
             clip.loop(Clip.LOOP_CONTINUOUSLY);
-            LocalTime start = LocalTime.now();
+            alarmStartTime = LocalTime.now();
             String awake = "";
             while (true) {
                 System.out.println("Type stop to end alarm");
@@ -72,13 +74,27 @@ public class Main {
                     clip.stop();
                     clip.close();
                     sc.close();
-                    LocalTime end = LocalTime.now();
+                    alarmEndTime = LocalTime.now();
                     break;
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
             sc.close();
+        }
+        //used Duration rather than having to parse numbers from LocalTime or more complicated methods
+        Duration overSleep = Duration.between(alarmStartTime, alarmEndTime);
+        double overSleepMinutes = overSleep.toMinutes();
+        System.out.println(overSleepMinutes);
+        //checking minute difference rather than secods because waking up 2 seconds late won't make you late
+        if (overSleepMinutes >= 30) {
+            System.out.println("You woke up " + overSleep + " minutes late. You missed class and Ye Laoshi will not be happy.");
+            System.out.println("You must now write do 3 Chinese workbook pages");
+        } else if (overSleepMinutes >= 10) {
+            System.out.println("Your alarm started " + overSleepMinutes + " minutes ago.");
+            System.out.println("Hurry up and get ready, you might be a little late.");
+        } else {
+            System.out.println("Congrats, you woke up on time! Ye Laoshi will be pleased.");
         }
     }
 }
