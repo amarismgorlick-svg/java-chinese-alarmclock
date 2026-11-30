@@ -88,7 +88,7 @@ public class Main {
             String awake = "";
             //keeps alarm ringing until the user inputs correctly
             while (true) {
-                System.out.println("Type stop to end alarm");
+                System.out.println("Type stop to end alarm or snooze to snooze for 5 minutes");
                 awake = sc.nextLine();
                 awake = awake.trim().toLowerCase();
                 if (awake.equals("stop")) { 
@@ -96,7 +96,7 @@ public class Main {
                     clip.close();
                     alarmEndTime = LocalTime.now();
                     break;
-                }
+                } 
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -113,10 +113,16 @@ public class Main {
         double overSleepMinutes = overSleep.toMinutes();
         System.out.println(overSleepMinutes);
         //checking minute difference rather than secods because waking up 2 seconds late won't make you late
-        if (overSleepMinutes >= 30) {
-            System.out.println("You woke up " + overSleepMinutes + " minutes late. You missed class and Ye Laoshi will not be happy.");
+        if (overSleepMinutes >= 120) {
+            System.out.println("Okay wow. You slept through two whole classes. WAKE UP");
+            System.out.println("You must now write do 3 Chinese workbook pages, an extra credit assignment, and review characters for an hour");
+        } else if(overSleepMinutes >= 60) {
+            System.out.println("Wow. You completely missed class and Ye Laoshi is very displeased.");
+            System.out.println("You must now write do 3 Chinese workbook pages and an extra credit assignment");
+        } else if (overSleepMinutes >= 30) {
+            System.out.println("You woke up " + overSleepMinutes + " minutes late. You will probably miss class and Ye Laoshi will not be happy.");
             System.out.println("You must now write do 3 Chinese workbook pages");
-        } else if (overSleepMinutes >= 10) {
+        }else if (overSleepMinutes >= 10) {
             System.out.println("Your alarm started " + overSleepMinutes + " minutes ago.");
             System.out.println("Hurry up and get ready, you might be a little late.");
         } else {
