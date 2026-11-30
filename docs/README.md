@@ -9,6 +9,7 @@ When I am up late studying I become super tired and forget to set my morning ala
 - [x] User can stop alarm
 - [x] Records time it takes to stop alarm for repercussions
 - [x] Saves alarm for user to ring again the next day
+<img width="500" height="500" alt="sequenceDiagram drawio" src="https://github.com/user-attachments/assets/31944730-39f4-42dc-9192-96b7a3a58013" />
 
 ## Tech Stack
 - java  
@@ -19,13 +20,29 @@ When I am up late studying I become super tired and forget to set my morning ala
 - text file (alarm.txt)
 
 ## Setup
+Install: 
+- JDK
+- Git
 ```bash
-to be added
+git clone https://github.com/amarismgorlick-svg/java-chinese-alarmclock.git
+cd java-chinese-alarmclock
+javac src/Main.java
+cp ringer.wav src/
 ```
+
 ## Usage
 ```bash
-to be added
+java -cp src Main
 ```
+Example Of First Run:  
+When do you need to wake up for Chinese class?  
+10:11 pm  
+Alarm set for 22:11 pm  
+Type stop to end alarm  
+stop  
+0.0  
+Congrats, you woke up on time! Ye Laoshi will be pleased.
+
 ## Roadmap
 - [ ] Ability to check if repercussions completed are correct
 - [x] Secondary alarm that goes off later to make sure person is up
