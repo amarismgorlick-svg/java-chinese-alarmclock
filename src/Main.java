@@ -63,7 +63,7 @@ public class Main {
             hour = 0;
         }
         LocalTime alarm = LocalTime.of(hour, min);
-        System.out.println("Alarm set for " + alarm + " " + timeDay);
+        System.out.println("Alarm set for " + classTime);
         //Checks until the current time is the same as the alarm with only hour and minutes in mind so that the user doesnt have to enter seconds ect
         while (true) { 
             try {
@@ -104,7 +104,7 @@ public class Main {
         }
         //stops alarm from reocurring same time on same day after stop
         try {
-                Thread.sleep(100000);
+                Thread.sleep(10000);
             } catch (Exception e) {
 
             }
