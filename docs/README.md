@@ -45,8 +45,8 @@ Congrats, you woke up on time! Ye Laoshi will be pleased.
 
 ## Roadmap
 - [ ] Ability to check if repercussions completed are correct
-- [x] Secondary alarm that goes off later to make sure person is up
-- [ ] Snooze feature
+- [ ] Secondary alarm that goes off later to make sure person is up
+- [x] Snooze feature
 - [ ] Increasing repercussions
 
 ## Demo
