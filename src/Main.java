@@ -18,14 +18,15 @@ import java.time.*;
 public class Main {
     public static void main(String[] args) {
         while (true) {
-        //use txt file rather tha csv because only one thing is saved
+        //txt file is used because only a singular alarm for user is saved to ring again at same time next day
         Path saveAlarm = Path.of("alarm.txt");
-        //load wav file into memory for later on line 61 for alarm sound
+        //wav file is saved into memory so that later when alarm time is correct the sound can loop
         InputStream noise = Main.class.getResourceAsStream("ringer.wav");
         //Use regex to be able to restrict user input and create cleaner conversions to LocalTime rather than a buch of ifs and trys to check input
         String regex = "^(1[0-2]|[1-9]):[0-5][0-9] [ap]m$";
         String classTime = "";
         Scanner sc = new Scanner(System.in);
+        //checks to see if there is already a saved alarm so that it can be reused
         if (Files.exists(saveAlarm)) {
             try {
                 classTime = Files.readString(saveAlarm);
@@ -36,7 +37,7 @@ public class Main {
         } else {
             System.out.println("When do you need to wake up for Chinese class? ");
             classTime = sc.nextLine().trim();
-            //Asks until the user gives valid input
+            //loops until the user matches the input restrictions so the conversions later are easy
             while (!classTime.matches(regex)) {
                 System.out.println("Please enter your time in this format, ##:## am/pm");
                 classTime = sc.nextLine().trim();
@@ -48,14 +49,14 @@ public class Main {
             }
         }
 
-        //Using an array to split up the user input to create requested alarm time
+        //Used an array to split up the user input to use the number and text part of the alarm to create correct time
             String[] alarmTime = classTime.trim().split(":");
             String alarmHour = alarmTime[0];
             String alarmMinute = alarmTime[1].substring(0,2);
             String timeDay = alarmTime[1].substring(3);
             int hour = Integer.parseInt(alarmHour);
             int min = Integer.parseInt(alarmMinute);
-        //Use timeDay to change the hour to a corresponding 24 hour clock time. Check for edge cases
+        //Use timeDay to change the hour to a corresponding 24 hour clock time to be able to compare to current real time. Check for edge cases
         if (timeDay.equals("pm") && hour != 12) {
             hour += 12;
         } else if (timeDay.equals("am") && hour == 12) {
@@ -63,7 +64,7 @@ public class Main {
         }
         LocalTime alarm = LocalTime.of(hour, min);
         System.out.println("Alarm set for " + alarm + " " + timeDay);
-        //Check until the current time is the same as the alarm with only hour and minutes in mind because
+        //Checks until the current time is the same as the alarm with only hour and minutes in mind so that the user doesnt have to enter seconds ect
         while (true) { 
             try {
                 Thread.sleep(500);
@@ -82,8 +83,10 @@ public class Main {
             Clip clip = AudioSystem.getClip();
             clip.open(aIS);
             clip.loop(Clip.LOOP_CONTINUOUSLY);
+            //starts count for how long the user takes to stop alarm
             alarmStartTime = LocalTime.now();
             String awake = "";
+            //keeps alarm ringing until the user inputs correctly
             while (true) {
                 System.out.println("Type stop to end alarm");
                 awake = sc.nextLine();
