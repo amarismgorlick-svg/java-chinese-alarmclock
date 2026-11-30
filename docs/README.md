@@ -9,7 +9,8 @@ When I am up late studying I become super tired and forget to set my morning ala
 - [x] User can stop alarm
 - [x] Records time it takes to stop alarm for repercussions
 - [x] Saves alarm for user to ring again the next day
-<img width="500" height="500" alt="sequenceDiagram drawio" src="https://github.com/user-attachments/assets/31944730-39f4-42dc-9192-96b7a3a58013" />
+<img width="500" height="500" alt="sequenceDiagram drawio (1)" src="https://github.com/user-attachments/assets/4807e455-f4c8-4eb5-a308-75195faa3f19" />
+
 
 ## Tech Stack
 - java  
