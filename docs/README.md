@@ -27,14 +27,13 @@ Install:
 git clone https://github.com/amarismgorlick-svg/java-chinese-alarmclock.git
 cd java-chinese-alarmclock
 javac src/Main.java
-cp ringer.wav src/
 ```
 
 ## Usage
 ```bash
 java -cp src Main
 ```
-Example Of First Run:  
+Example Of First Run Input/Output:  
 When do you need to wake up for Chinese class?  
 10:11 pm  
 Alarm set for 22:11 pm  
