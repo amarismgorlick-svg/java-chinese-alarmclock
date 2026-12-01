@@ -36,12 +36,14 @@ java -cp src Main
 ```
 Example Of First Run Input/Output:  
 When do you need to wake up for Chinese class?  
-10:11 pm  
-Alarm set for 22:11 pm  
+8:17 pm  
+Alarm set for 8:17 pm  
 Type stop to end alarm  
 stop  
 0.0  
 Congrats, you woke up on time! Ye Laoshi will be pleased.
+Alarm will ring at 8:17 pm
+Alarm set for 8:17 pm
 
 ## Roadmap
 - [ ] Ability to check if repercussions completed are correct
@@ -50,7 +52,6 @@ Congrats, you woke up on time! Ye Laoshi will be pleased.
 - [x] Increasing repercussions
 
 ## Demo
-https://www.youtube.com/watch?v=KhQNODcOyIE
-
+https://www.youtube.com/watch?v=kKm7mO5gz0c
 ## Author
 Amaris Gorlick, https://github.com/amarismgorlick-svg
